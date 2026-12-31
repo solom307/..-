@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --surface-canvas: #e6f3f1;
+    --surface-paper: #fcfefd;
+    --surface-elevated: rgba(252, 254, 253, 0.9);
+    --surface-tint: #eef7f5;
+    --ink-primary: #0b3d37;
+    --ink-secondary: #346660;
+    --ink-muted: #517d77;
+    --accent-primary: #0f766e;
+    --accent-gold: #9a7228;
+    --accent-gold-soft: rgba(180, 139, 59, 0.16);
+    --border-subtle: #c8e0dc;
+  }
+
+  .dark {
+    --surface-canvas: #071524;
+    --surface-paper: #0e2236;
+    --surface-elevated: rgba(10, 26, 42, 0.9);
+    --surface-tint: #132d46;
+    --ink-primary: #e6f3fc;
+    --ink-secondary: #9bc1da;
+    --ink-muted: #76a0be;
+    --accent-primary: #38bdf8;
+    --accent-gold: #e2c275;
+    --accent-gold-soft: rgba(226, 194, 117, 0.14);
+    --border-subtle: #1d3c57;
+  }
+
+  html {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+}
+
+.font-quran {
+  font-family: 'Amiri Quran', 'Traditional Arabic', serif;
+  font-weight: 400;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.quran-text {
+  font-family: 'Amiri Quran', 'Traditional Arabic', serif;
+  font-weight: 400;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+  text-rendering: optimizeLegibility;
+  font-size: clamp(1.62rem, 3vw, 2rem);
+  line-height: 2.6;
+  word-spacing: 0.04em;
+}
+
+.quran-text-verses {
+  font-family: 'Amiri Quran', 'Traditional Arabic', serif;
+  font-weight: 400;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+  text-rendering: optimizeLegibility;
+  font-size: clamp(1.62rem, 3vw, 2rem);
+  line-height: 2.45;
+  word-spacing: 0.04em;
+}
+
+.font-ui {
+  font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+
+/* Safe area helpers for installed PWA / notched devices */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Subtle Mushaf paper texture shadow without harsh borders */
+.mushaf-sheet {
+  background-color: var(--surface-paper);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 20px 50px -28px rgba(6, 78, 70, 0.22),
+    0 2px 12px -4px rgba(6, 78, 70, 0.08);
+}
+
+.dark .mushaf-sheet {
+  box-shadow:
+    0 24px 60px -24px rgba(2, 10, 20, 0.65),
+    0 1px 0 0 rgba(125, 211, 252, 0.05) inset;
+}
+
+/* Ayah highlight pulse when jumped from search or bookmark */
+@keyframes ayahHighlightFade {
+  0% {
+    background-color: rgba(20, 184, 166, 0.26);
+  }
+  70% {
+    background-color: rgba(20, 184, 166, 0.14);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.dark .ayah-highlight {
+  animation: ayahHighlightFadeDark 2.6s ease-out forwards;
+}
+
+@keyframes ayahHighlightFadeDark {
+  0% {
+    background-color: rgba(56, 189, 248, 0.24);
+  }
+  70% {
+    background-color: rgba(56, 189, 248, 0.12);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.ayah-highlight {
+  border-radius: 0.45rem;
+  animation: ayahHighlightFade 2.6s ease-out forwards;
+}
+
+/* Ornamental verse number medallion */
+.ayah-marker {
+  color: var(--accent-gold);
+  font-family: 'Amiri Quran', 'Traditional Arabic', serif;
+  font-weight: 400;
+  font-synthesis: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  user-select: none;
+  vertical-align: middle;
+  font-size: 0.78em;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.25);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

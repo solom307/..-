@@ -1,0 +1,6 @@
+{
+  "name": "القرآن الكريم",
+  "description": "تطبيق قراءة القرآن الكريم كاملاً دون اتصال بالإنترنت مع فهرس السور والبحث والعلامات المرجعية وحفظ موضع القراءة والوضع الليلي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
